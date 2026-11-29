@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Icon maker</h2>
+  <button onclick="save(192)">Download icon-192.png</button>
+  <button onclick="save(512)">Download icon-512.png</button>
+
+  <script>
+    function save(size) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const x = c.getContext("2d");
+
+      // Blue background
+      x.fillStyle = "#4f6df5";
+      x.fillRect(0, 0, size, size);
+      // Pink dot
+      x.fillStyle = "#ff7eb6";
+      x.beginPath();
+      x.arc(size * 0.72, size * 0.72, size * 0.13, 0, Math.PI * 2);
+      x.fill();
+      // White text
+      x.fillStyle = "#ffffff";
+      x.font = "bold " + size * 0.38 + "px Arial";
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText("IT", size * 0.45, size * 0.48);
+
+      // Download the picture
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = "icon-" + size + ".png";
+      a.click();
+    }
+  </script>
+</body>
+</html>

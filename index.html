@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT Learning</title>
+
+  <!-- App settings for the phone -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f6df5" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="IT Learning" />
+
+  <!-- Fonts: Fredoka (cute headings) and Figtree (easy to read text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo"><span class="mark"></span>IT Learning</a>
+    <span id="progress" class="pill"></span>
+  </header>
+
+  <main id="app"></main>
+
+  <script src="script.js"></script>
+  <script>
+    // Turn on the offline mode
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
