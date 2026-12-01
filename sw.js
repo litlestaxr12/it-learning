@@ -1,5 +1,5 @@
 // Change this number every time you update the site, so phones get the new version
-const VERSION = "it-learning-v1";
+const VERSION = "it-learning-v4";
 const FILES = ["./", "index.html", "style.css", "script.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 // Install: save the files on the phone

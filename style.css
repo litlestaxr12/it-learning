@@ -173,3 +173,225 @@ button:active, .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 v
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+/* ===================================================== */
+/* ADVENTURE: Bit, map, XP, badges                        */
+/* ===================================================== */
+
+/* Bit talks: robot picture and speech bubble */
+.say { display: flex; align-items: center; gap: 18px; margin: 6px 0 22px; }
+.bubble {
+  position: relative; background: var(--card); border: 2px solid var(--line);
+  border-radius: var(--radius); padding: 14px 18px; box-shadow: 5px 5px 0 var(--pink);
+}
+.bubble p { margin: 0; }
+.bubble::before {
+  content: ""; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px;
+  background: var(--card); border-left: 2px solid var(--line); border-bottom: 2px solid var(--line);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Level, XP, streak */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.card.stat { padding: 12px; text-align: center; box-shadow: 4px 4px 0 var(--sky); }
+.stat b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.4rem; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.xpbar {
+  height: 18px; border: 2px solid var(--line); border-radius: 999px;
+  background: var(--card); overflow: hidden; margin-bottom: 6px;
+}
+.xpbar i { display: block; height: 100%; background: var(--pink); border-right: 2px solid var(--line); }
+
+/* Islands and the path of quests */
+.island { margin-bottom: 24px; }
+.island.soon { margin-bottom: 14px; }
+.path { position: relative; margin-top: 14px; }
+.path::before {
+  content: ""; position: absolute; left: 20px; top: 24px; bottom: 24px;
+  border-left: 3px dashed var(--sky);
+}
+.node {
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 8px 0;
+  text-decoration: none; color: var(--ink); font-weight: 500;
+}
+.dot {
+  position: relative; z-index: 1; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem;
+  background: var(--card); border: 2px solid var(--line);
+}
+.node.done .dot { background: var(--pink); font-weight: 700; }
+.node.current .dot { background: var(--blue); color: var(--on-blue); box-shadow: 3px 3px 0 var(--line); }
+.node.current .nt { font-weight: 700; }
+.node.locked { opacity: 0.5; cursor: not-allowed; }
+a.node:hover .nt { color: var(--blue); }
+
+/* Badge shelf */
+.badges { display: flex; flex-wrap: wrap; gap: 14px; }
+.bd { width: 96px; text-align: center; font-size: 0.85rem; line-height: 1.3; }
+.bd .em {
+  width: 60px; height: 60px; margin: 0 auto 6px; border-radius: 18px; font-size: 1.7rem;
+  display: grid; place-items: center; background: var(--blush); border: 2px solid var(--line);
+}
+.bd.off { opacity: 0.4; filter: grayscale(1); }
+
+/* Reward after a quest */
+.card.reward { display: flex; align-items: center; gap: 18px; box-shadow: 6px 6px 0 var(--pink); margin-top: 18px; }
+.reward h2 { margin: 0 0 6px; }
+.reward p { margin: 4px 0; }
+
+/* Quiz buttons after you answer */
+.option:disabled { cursor: default; }
+.option:disabled:not(.correct):not(.wrong) { opacity: 0.6; }
+
+@media (max-width: 700px) {
+  .say { gap: 12px; }
+  .stats { gap: 8px; }
+  .stat b { font-size: 1.15rem; }
+}
+/* ===================================================== */
+/* ADVENTURE HOME: scene, trail, fog                      */
+/* ===================================================== */
+
+/* Colors for the picture on top */
+.scene-svg { display: block; width: 100%; height: auto; }
+.scene-svg .sk { fill: var(--sky); }
+.scene-svg .fb { fill: var(--blue); }
+.scene-svg .fp { fill: var(--pink); }
+.scene-svg .fc { fill: var(--card); }
+.scene-svg .fg { fill: var(--good); }
+.scene-svg .fl { fill: var(--blush); }
+.scene-svg .ink { stroke: var(--line); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+.card.scene { padding: 0; overflow: hidden; box-shadow: 8px 8px 0 var(--pink); margin-bottom: 26px; }
+
+/* Player card: Bit, level and XP */
+.card.player { display: flex; align-items: center; gap: 18px; box-shadow: 6px 6px 0 var(--blue); margin-bottom: 18px; }
+.player h1 { font-size: 1.8rem; margin: 0; }
+.player .sub { margin: 2px 0 10px; color: var(--muted); font-weight: 500; }
+.pinfo { flex: 1; min-width: 0; }
+.pinfo small { color: var(--muted); }
+.bubble.flat::before { display: none; }
+
+/* An island with its title bar */
+.world { margin-bottom: 34px; }
+.isle-head {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  box-shadow: 5px 5px 0 var(--blue);
+}
+.isle-head h2 { margin: 0; font-size: 1.4rem; }
+.isle-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.isle-head .pill { margin-left: auto; flex: none; }
+.icon.big { width: 52px; height: 52px; font-size: 1.6rem; border-radius: 16px; flex: none; }
+
+/* The winding trail */
+.trail { position: relative; margin: 8px 0 0; }
+.trail > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail path {
+  fill: none; stroke: var(--blue); stroke-width: 5; stroke-dasharray: 2 12;
+  stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.65;
+}
+.stop {
+  position: absolute; width: 150px; transform: translate(-50%, -32px);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  text-align: center; text-decoration: none; color: var(--ink);
+}
+.pdot {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 1.5rem; font-weight: 700; background: var(--card); border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line); transition: transform 0.1s, box-shadow 0.1s;
+}
+.plabel {
+  font-weight: 600; font-size: 0.95rem; line-height: 1.25;
+  background: var(--bg); border-radius: 10px; padding: 1px 8px;
+}
+.stop.done .pdot { background: var(--pink); }
+.stop.current .pdot { background: var(--blue); color: var(--on-blue); }
+.stop.locked { opacity: 0.55; cursor: not-allowed; }
+.stop.locked .pdot { box-shadow: none; }
+.pdot.boss { border-width: 3px; box-shadow: 4px 4px 0 var(--pink); }
+a.stop:hover .pdot { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--line); }
+a.stop:active .pdot { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
+
+/* Bit stands above your current quest and bobs up and down */
+.here { position: absolute; top: -50px; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* Islands hidden in clouds */
+.fog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.fog {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  padding: 16px 10px; border: 2px dashed var(--line); border-radius: var(--radius);
+  background: var(--sky); opacity: 0.8;
+}
+.fog .cloud { font-size: 2rem; filter: grayscale(0.2); }
+.fog small { color: var(--muted); line-height: 1.3; }
+
+@media (max-width: 700px) {
+  .fog-grid { grid-template-columns: repeat(2, 1fr); }
+  .stop { width: 120px; }
+  .plabel { font-size: 0.85rem; }
+  .card.player { gap: 12px; }
+  .player h1 { font-size: 1.5rem; }
+  .isle-head p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .here { animation: none; } }
+/* ===================================================== */
+/* FONTS: system fonts, nothing is loaded from the web    */
+/* ===================================================== */
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+h1, h2, h3, .logo, button, .btn, .stat b, #message {
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ===================================================== */
+/* WELCOME, KIDS MODE, PUZZLE, PARENTS                    */
+/* ===================================================== */
+.small { font-size: 0.95rem; color: var(--muted); margin-top: 18px; }
+.small a { font-weight: 700; }
+
+/* The two big cards on the welcome screen */
+a.card.pick {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  padding: 28px 18px; text-decoration: none; color: var(--ink);
+}
+a.card.pick b { font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 1.4rem; }
+a.card.pick small { color: var(--muted); font-size: 1rem; }
+a.card.pick:hover { transform: translate(-2px, -2px); }
+.big-emoji { font-size: 3.4rem; line-height: 1; }
+
+/* "Listen to Bit" button */
+.pink-btn { background: var(--pink); color: #1d2766; margin-top: 0; }
+
+/* Puzzle */
+.hintmsg { min-height: 1.5em; font-weight: 700; color: var(--blue); margin: 8px 0 0; }
+.option .num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px;
+  border-radius: 50%; background: #fff; color: #1d2766; border: 2px solid #1d2766;
+}
+
+/* Kids mode: bigger text, bigger buttons */
+body.kids { font-size: 1.2rem; }
+body.kids button, body.kids .btn { padding: 14px 28px; font-size: 1.2rem; }
+body.kids .option { padding: 16px 20px; font-size: 1.2rem; }
+body.kids .bubble { font-size: 1.2rem; }
+body.kids .plabel { font-size: 1.05rem; }
+body.kids .pdot { width: 72px; height: 72px; font-size: 1.8rem; }
+/* ===================================================== */
+/* ACCOUNT: forms, Google button, messages                */
+/* ===================================================== */
+.formcard { max-width: 460px; }
+label { display: block; font-weight: 700; margin: 14px 0 6px; }
+input[type="email"], input[type="password"], input[type="date"], input[type="text"] {
+  width: 100%; padding: 12px 14px; font-size: 1rem; font-family: inherit;
+  border: 2px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+}
+input:focus { outline: 3px solid var(--pink); outline-offset: 2px; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 0.95rem; font-weight: 500; }
+.check-row input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #fff; color: #1d2766; margin: 6px 0; }
+.gbtn b { font-size: 1.25rem; color: #4285f4; }
+.or { text-align: center; color: var(--muted); margin: 12px 0; font-weight: 700; }
+.hintmsg.bad { color: var(--bad); }
+.hintmsg.ok { color: var(--good); }
+.danger { background: var(--bad); color: #fff; }
+.linkrow { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; font-weight: 700; }
