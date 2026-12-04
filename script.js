@@ -1,6 +1,5 @@
 // =====================================================
 // PART 1: THE DATA (islands, quests, stories)
-// kids: true  = island for the "Little Coder" mode
 // boss: true  = a bigger challenge at the end of an island
 // A quest can have: code box, quiz, and/or puzzle.
 // =====================================================
@@ -9,8 +8,66 @@ const courses = [
     id: "web",
     title: "Web Island",
     icon: "🌐",
-    description: "Learn how websites work and build your own.",
+    description: "Start with the basics, then build your own website.",
     lessons: [
+      // ---------- Warm-up: only tapping, no typing ----------
+      {
+        id: "k-computer",
+        title: "Meet the computer",
+        story: "Hi, friend! I am Bit. I am a robot, and robots love computers. Let’s find out what a computer is!",
+        explain: `
+          <p>A computer is a smart machine. It follows <b>steps</b> that people give it.</p>
+          <p>Phones, tablets and game consoles are computers too! 📱🎮</p>
+          <p>A computer cannot think alone. It needs <b>people</b> to tell it what to do.</p>`,
+        quiz: [
+          { q: "Which one is a computer?", options: ["🪨 A rock", "📱 A phone", "🍎 An apple"], answer: 1 },
+          { q: "Who tells a computer what to do?", options: ["👧 People", "🌙 The moon", "🐟 A fish"], answer: 0 }
+        ]
+      },
+      {
+        id: "k-steps",
+        title: "Bit’s morning",
+        story: "Oh no! I forgot how to brush my teeth. Can you help me put the steps in the right order?",
+        explain: `
+          <p>A computer needs steps in the <b>right order</b>.</p>
+          <p>A list of steps is called an <b>algorithm</b>. Say it like this: AL-go-rith-um. 🎤</p>
+          <p>You use algorithms every day: brushing teeth, making a sandwich, getting dressed!</p>`,
+        puzzle: {
+          prompt: "How does Bit brush his teeth?",
+          steps: ["🪥 Put toothpaste on the brush", "😁 Brush all your teeth", "🚰 Rinse your mouth", "🧼 Put the brush away"]
+        }
+      },
+      {
+        id: "k-bug",
+        title: "Catch the bug",
+        story: "Oh no! A little bug is hiding in my code. Bugs make programs go wrong. Let’s catch it!",
+        explain: `
+          <p>A <b>bug</b> is a mistake in a program. 🐛</p>
+          <p>Finding and fixing a bug is called <b>debugging</b>.</p>
+          <p>Even the best coders make bugs! That is okay. We just fix them.</p>`,
+        quiz: [
+          { q: "What is a bug in a program?", options: ["🐛 A mistake", "🪰 A real insect in the phone", "🎮 A game level"], answer: 0 },
+          { q: "Is it okay to make mistakes when you code?", options: ["👍 Yes, we fix them!", "👎 No, never", "🤫 Only experts can"], answer: 0 }
+        ]
+      },
+      {
+        id: "k-safe",
+        title: "The safe castle",
+        story: "I built a castle to keep my secrets safe. You can learn the castle rules too!",
+        explain: `
+          <p>On the internet, keep your <b>secrets</b> safe:</p>
+          <ul>
+            <li>Never share your password. 🔑</li>
+            <li>Do not tell strangers your address or your school. 🏠</li>
+            <li>If something feels strange, tell a person you trust. 🤝</li>
+          </ul>`,
+        quiz: [
+          { q: "Who can know your password?", options: ["📢 Everybody", "🔒 Only you", "👤 A stranger online"], answer: 1 },
+          { q: "A stranger online asks where you live. What do you do?", options: ["🏠 Tell them", "🤝 Say nothing and tell a person you trust", "📸 Send a photo"], answer: 1 }
+        ]
+      },
+
+      // ---------- The web: HTML, CSS, JavaScript ----------
       {
         id: "how-the-web-works",
         title: "The dark lighthouse",
@@ -98,72 +155,6 @@ const courses = [
     ]
   },
 
-  // ---------- THE KIDS ISLAND (Little Coder mode): no typing, only tapping ----------
-  {
-    id: "kids",
-    kids: true,
-    title: "Bit’s Playground",
-    icon: "🎈",
-    description: "Play, tap and learn. No typing needed.",
-    lessons: [
-      {
-        id: "k-computer",
-        title: "Meet the computer",
-        story: "Hi, friend! I am Bit. I am a robot, and robots love computers. Let’s find out what a computer is!",
-        explain: `
-          <p>A computer is a smart machine. It follows <b>steps</b> that people give it.</p>
-          <p>Phones, tablets and game consoles are computers too! 📱🎮</p>
-          <p>A computer cannot think alone. It needs <b>people</b> to tell it what to do.</p>`,
-        quiz: [
-          { q: "Which one is a computer?", options: ["🪨 A rock", "📱 A phone", "🍎 An apple"], answer: 1 },
-          { q: "Who tells a computer what to do?", options: ["👧 People", "🌙 The moon", "🐟 A fish"], answer: 0 }
-        ]
-      },
-      {
-        id: "k-steps",
-        title: "Bit’s morning",
-        story: "Oh no! I forgot how to brush my teeth. Can you help me put the steps in the right order?",
-        explain: `
-          <p>A computer needs steps in the <b>right order</b>.</p>
-          <p>A list of steps is called an <b>algorithm</b>. Say it like this: AL-go-rith-um. 🎤</p>
-          <p>You use algorithms every day: brushing teeth, making a sandwich, getting dressed!</p>`,
-        puzzle: {
-          prompt: "How does Bit brush his teeth?",
-          steps: ["🪥 Put toothpaste on the brush", "😁 Brush all your teeth", "🚰 Rinse your mouth", "🧼 Put the brush away"]
-        }
-      },
-      {
-        id: "k-bug",
-        title: "Catch the bug",
-        story: "Oh no! A little bug is hiding in my code. Bugs make programs go wrong. Let’s catch it!",
-        explain: `
-          <p>A <b>bug</b> is a mistake in a program. 🐛</p>
-          <p>Finding and fixing a bug is called <b>debugging</b>.</p>
-          <p>Even the best coders make bugs! That is okay. We just fix them.</p>`,
-        quiz: [
-          { q: "What is a bug in a program?", options: ["🐛 A mistake", "🪰 A real insect in the phone", "🎮 A game level"], answer: 0 },
-          { q: "Is it okay to make mistakes when you code?", options: ["👍 Yes, we fix them!", "👎 No, never", "🤫 Only grown-ups can"], answer: 0 }
-        ]
-      },
-      {
-        id: "k-safe",
-        title: "The safe castle",
-        story: "I built a castle to keep my secrets safe. You can learn the castle rules too!",
-        explain: `
-          <p>On the internet, keep your <b>secrets</b> safe:</p>
-          <ul>
-            <li>Never share your password. 🔑</li>
-            <li>Do not tell strangers your address or your school. 🏠</li>
-            <li>If something feels strange, tell a grown-up you trust. 🤝</li>
-          </ul>`,
-        quiz: [
-          { q: "Who can know your password?", options: ["📢 Everybody", "🔒 Only you and a parent", "👤 A stranger online"], answer: 1 },
-          { q: "A stranger online asks where you live. What do you do?", options: ["🏠 Tell them", "🤝 Say nothing and tell a grown-up", "📸 Send a photo"], answer: 1 }
-        ]
-      }
-    ]
-  },
-
   // These islands are "soon". Later you add "lessons: [...]" and remove "soon".
   { id: "net",   title: "Network Island",  icon: "📡", description: "IP, DNS, Wi-Fi, troubleshooting.", soon: true },
   { id: "py",    title: "Python Jungle",   icon: "🐍", description: "Your first real programming language.", soon: true },
@@ -173,11 +164,6 @@ const courses = [
   { id: "git",   title: "Git Harbor",      icon: "🔧", description: "Save and share your code.", soon: true }
 ];
 
-// Which islands does the player see? Kids mode: kids islands. Pro mode: the others.
-function visibleCourses() {
-  const mode = getSave().mode;
-  return courses.filter(c => mode === "kids" ? c.kids : !c.kids);
-}
 // Which island does a quest belong to?
 function courseOf(id) {
   return courses.find(c => (c.lessons || []).some(l => l.id === id));
@@ -205,10 +191,10 @@ function bit(size) {
 
 // Makes < and > safe to show as text
 function esc(t) {
-  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// Bit reads text out loud (uses the voice that is built into the phone)
+// Bit reads text out loud (uses the voice that is built into the device)
 function canSpeak() { return "speechSynthesis" in window; }
 function speak(text) {
   const u = new SpeechSynthesisUtterance(text);
@@ -219,27 +205,32 @@ function speak(text) {
 }
 
 // =====================================================
-// PART 3: SAVE GAME (mode, XP, level, streak, badges)
+// PART 3: SAVE GAME (XP, level, streak, badges)
 // Saved on this device. With an account it is also saved online.
 // =====================================================
 const LEVELS = ["Newbie", "Explorer", "Coder", "Builder", "Hacker", "Engineer", "Wizard"];
 
+const WARMUP_IDS = ["k-computer", "k-steps", "k-bug", "k-safe"];
+
 const BADGES = [
-  { id: "first",   icon: "🌱", name: "First quest",         test: s => s.done.length >= 1 },
-  { id: "perfect", icon: "🎯", name: "Perfect quest",       test: s => s.perfect >= 1 },
-  { id: "streak3", icon: "🔥", name: "3-day streak",        test: s => s.streak >= 3 },
-  { id: "lv3",     icon: "⭐", name: "Level 3",             test: s => levelOf(s.xp) >= 2 },
-  { id: "web",     icon: "🏝️", name: "Web Island cleared",  for: "pro",
-    test: s => courses.find(c => c.id === "web").lessons.every(l => s.done.includes(l.id)) },
-  { id: "play",    icon: "🎈", name: "Playground cleared",  for: "kids",
-    test: s => courses.find(c => c.id === "kids").lessons.every(l => s.done.includes(l.id)) }
+  { id: "first",   icon: "🌱", name: "First quest",     test: s => s.done.length >= 1 },
+  { id: "perfect", icon: "🎯", name: "Perfect quest",   test: s => s.perfect >= 1 },
+  { id: "streak3", icon: "🔥", name: "3-day streak",    test: s => s.streak >= 3 },
+  { id: "lv3",     icon: "⭐", name: "Level 3",         test: s => levelOf(s.xp) >= 2 },
+  { id: "play",    icon: "🎈", name: "Warm-up cleared", test: s => WARMUP_IDS.every(id => s.done.includes(id)) },
+  { id: "web",     icon: "🏝️", name: "Island cleared",
+    test: s => courses.find(c => c.id === "web").lessons.every(l => s.done.includes(l.id)) }
 ];
 
 function getSave() {
-  const empty = { mode: "", done: [], xp: 0, streak: 0, last: "", badges: [], perfect: 0 };
+  const empty = { mode: "pro", done: [], xp: 0, streak: 0, last: "", badges: [], perfect: 0 };
   try {
     const saved = JSON.parse(localStorage.getItem("save"));
-    if (saved) return Object.assign(empty, saved);
+    if (saved) {
+      const s = Object.assign(empty, saved);
+      s.mode = "pro";   // there is only one mode now (old "kids" saves are moved over)
+      return s;
+    }
   } catch (e) {}
   return empty;
 }
@@ -302,42 +293,59 @@ function updateProgress() {
 }
 
 // =====================================================
-// PART 4: WELCOME, PARENTS, HOME
+// PART 3B: PROFILE (nickname + avatar, saved ONLY on this device)
+// =====================================================
+const AVATARS = ["bit", "🦊", "🐼", "🐙", "🦄", "🐯", "🚀", "🎮", "🌟"];
+
+function getProfile() {
+  const p = { name: "", avatar: "bit" };
+  try {
+    const saved = JSON.parse(localStorage.getItem("itl-profile"));
+    if (saved) {
+      if (typeof saved.name === "string") p.name = saved.name.slice(0, 20);
+      if (AVATARS.includes(saved.avatar)) p.avatar = saved.avatar;
+    }
+  } catch (e) {}
+  return p;
+}
+function putProfile(p) {
+  try { localStorage.setItem("itl-profile", JSON.stringify(p)); } catch (e) {}
+}
+
+// The avatar as a picture: Bit, or an emoji in a round frame
+function avatarHtml(avatar, size) {
+  if (avatar === "bit") return bit(size);
+  return `<span class="avatar" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.55)}px" aria-hidden="true">${avatar}</span>`;
+}
+
+// =====================================================
+// PART 4: PRIVACY, PROFILE, HOME
 // =====================================================
 const app = document.getElementById("app");
 
-// Welcome screen: choose the mode (this is NOT an age check)
-function showWelcome() {
-  app.innerHTML = `
-    <div class="say">
-      ${bit(96)}
-      <div class="bubble"><p><b>Hi, I’m Bit!</b> Who is playing today?</p></div>
-    </div>
-    <div class="grid">
-      <a class="card pick" href="#set-kids">
-        <span class="big-emoji">🧒</span><b>Little Coder</b>
-        <small>Play, tap and learn. No typing needed.</small>
-      </a>
-      <a class="card pick" href="#set-pro">
-        <span class="big-emoji">🧑‍💻</span><b>Pro Coder</b>
-        <small>Real code lessons for teens and adults.</small>
-      </a>
-    </div>
-    <p class="small">Pro Coder with an account:
-      <a href="#signup">Sign up</a> &nbsp;|&nbsp; <a href="#login">Log in</a>
-      &nbsp;·&nbsp; <a href="#parents">For parents</a></p>`;
+// Delete everything on this device
+function deleteLocalData() {
+  try {
+    localStorage.removeItem("save");
+    localStorage.removeItem("itl-age");
+    localStorage.removeItem("itl-profile");
+  } catch (e) {}
+  if (typeof clearAuthStorage === "function") clearAuthStorage();
+  updateProgress();
+  location.hash = "#home";
+  route();
 }
 
-// Parents page
+// Privacy information page
 function showParents() {
   app.innerHTML = `
     <a class="back" href="#home">← Back</a>
-    <h1>For parents</h1>
+    <h1>Privacy and parents</h1>
     <div class="card plain">
       <p>IT Learning is made for learning, not for collecting data.</p>
       <ul>
-        <li><b>Little Coder mode:</b> no account, no login, no chat. Nothing is collected. Progress is saved only on this device.</li>
-        <li><b>Pro Coder mode:</b> an account is optional and only for people who are old enough. It stores an email address and the learning progress, so it can be used on several devices. You can delete the account at any time in “My account”.</li>
+        <li><b>Without an account:</b> nothing is collected. Your progress, nickname and avatar are saved only on this device.</li>
+        <li><b>With an account (optional):</b> only for people who are old enough. It stores an email address and your learning progress, so you can continue on several devices. You can delete the account at any time in “My account”.</li>
         <li>No ads, no in-app purchases and no tracking.</li>
         <li>No links to other websites inside the lessons.</li>
         <li>Bit can read lessons out loud with the voice that is built into your device.</li>
@@ -346,15 +354,92 @@ function showParents() {
       <button id="reset">Delete all progress on this device</button>
     </div>`;
   document.getElementById("reset").onclick = () => {
-    if (confirm("Delete all progress on this device?")) {
-      try {
-        localStorage.removeItem("save");
-        localStorage.removeItem("itl-age");
-      } catch (e) {}
-      if (typeof clearAuthStorage === "function") clearAuthStorage();
-      updateProgress();
-      location.hash = "#welcome";
-    }
+    if (confirm("Delete all progress on this device?")) deleteLocalData();
+  };
+}
+
+// Profile page: nickname, avatar, stats, account, settings
+function showProfile() {
+  const s = getSave();
+  const p = getProfile();
+  const lv = levelOf(s.xp);
+  const loggedIn = typeof currentUser !== "undefined" && currentUser;
+  let chosen = p.avatar;
+
+  const picker = AVATARS.map(a =>
+    `<button type="button" class="pick-av ${a === chosen ? "sel" : ""}" data-a="${a}" aria-label="Avatar ${a === "bit" ? "Bit" : a}">${a === "bit" ? bit(40) : a}</button>`
+  ).join("");
+
+  const accountBlock = loggedIn
+    ? `<p>You are logged in as <b>${esc(currentUser.email || "your account")}</b>. Your progress is saved online.</p>
+       <a class="btn-main" href="#account">Open my account</a>`
+    : `<p>You are using the app as a guest. Your progress stays on this device. Create a free account to use it on all your devices.</p>
+       <a class="btn-main" href="#signup">Create an account</a>
+       <a class="btn-ghost" href="#login">Log in</a>`;
+
+  app.innerHTML = `
+    <a class="back" href="#home">← Back to the map</a>
+    <h1>Your profile</h1>
+
+    <div class="card plain profile-card">
+      <div class="profile-top">
+        <div id="avprev">${avatarHtml(chosen, 84)}</div>
+        <div>
+          <h2 id="nameprev">${p.name ? esc(p.name) : "Explorer"}</h2>
+          <p class="sub">Level ${lv + 1} · ${levelName(lv)}</p>
+        </div>
+      </div>
+
+      <label for="pname">Nickname</label>
+      <input type="text" id="pname" maxlength="20" value="${esc(p.name)}" placeholder="For example: Sunny" autocomplete="off" />
+      <p class="fieldhint">Please do not use your real full name. It stays on this device.</p>
+
+      <label>Avatar</label>
+      <div class="picker">${picker}</div>
+
+      <button type="button" id="psave" class="btn-main">Save profile</button>
+      <p id="pmsg" class="hintmsg" role="alert"></p>
+    </div>
+
+    <h2>Your stats</h2>
+    <div class="pstats">
+      <div class="stat"><b>${s.xp}</b><span>XP</span></div>
+      <div class="stat"><b>🔥 ${s.streak}</b><span>Day streak</span></div>
+      <div class="stat"><b>${s.done.length}</b><span>Quests done</span></div>
+      <div class="stat"><b>${s.badges.length}/${BADGES.length}</b><span>Badges</span></div>
+    </div>
+
+    <h2>Account</h2>
+    <div class="card plain profile-card">${accountBlock}</div>
+
+    <h2>Settings</h2>
+    <div class="card plain profile-card">
+      <a class="btn-ghost" href="#parents">Privacy information</a>
+      <button type="button" id="pdel" class="btn-danger">Delete all progress on this device</button>
+    </div>`;
+
+  const nameBox = document.getElementById("pname");
+  nameBox.oninput = () => {
+    document.getElementById("nameprev").textContent = nameBox.value.trim() || "Explorer";
+  };
+
+  document.querySelectorAll(".pick-av").forEach(btn => {
+    btn.onclick = () => {
+      chosen = btn.dataset.a;
+      document.querySelectorAll(".pick-av").forEach(b => b.classList.toggle("sel", b === btn));
+      document.getElementById("avprev").innerHTML = avatarHtml(chosen, 84);
+    };
+  });
+
+  document.getElementById("psave").onclick = () => {
+    putProfile({ name: nameBox.value.trim().slice(0, 20), avatar: chosen });
+    const msg = document.getElementById("pmsg");
+    msg.textContent = "Saved!";
+    msg.className = "hintmsg ok";
+  };
+
+  document.getElementById("pdel").onclick = () => {
+    if (confirm("Delete all progress and your profile on this device?")) deleteLocalData();
   };
 }
 
@@ -422,34 +507,34 @@ function trail(course, s) {
 
 function showHome() {
   const s = getSave();
-  const kid = s.mode === "kids";
+  const p = getProfile();
   const lv = levelOf(s.xp);
-  const mine = visibleCourses();
-  const next = mine.flatMap(c => c.lessons || []).find(l => !s.done.includes(l.id));
+  const next = courses.flatMap(c => c.lessons || []).find(l => !s.done.includes(l.id));
 
   let html = `
     <section class="scene card">${scene()}</section>
 
     <section class="player card">
-      ${bit(70)}
+      <a class="avatar-link" href="#profile" aria-label="Open your profile" title="Your profile">${avatarHtml(p.avatar, 70)}</a>
       <div class="pinfo">
-        <h1>Code Island</h1>
-        <p class="sub">${kid ? "Little Coder" : "Pro Coder"} · Level ${lv + 1} · ${levelName(lv)} · 🔥 ${s.streak}</p>
+        <h1>${p.name ? esc(p.name) : "Code Island"}</h1>
+        <p class="sub">Level ${lv + 1} · ${levelName(lv)} · 🔥 ${s.streak}</p>
         <div class="xpbar"><i style="width:${s.xp % 100}%"></i></div>
-        <small>${s.xp} XP · ${100 - (s.xp % 100)} XP to the next level</small>
+        <small>${s.xp} XP · ${100 - (s.xp % 100)} XP to the next level · <a href="#profile">Profile</a></small>
       </div>
     </section>
 
     <div class="say">
+      ${bit(64)}
       <div class="bubble flat"><p><b>Bit:</b> ${next
-        ? (kid ? "Hi, friend! Let’s play and learn. Follow the trail!" : "Ready for your next quest? Follow the trail!")
+        ? (p.name ? "Hi " + esc(p.name) + "! Ready for your next quest? Follow the trail!" : "Ready for your next quest? Follow the trail!")
         : "You cleared every quest. New islands are coming soon!"}</p></div>
     </div>
     ${next ? `<a class="btn pink" href="#${next.id}">Continue quest</a>` : ""}
 
     <h2>Your map</h2>`;
 
-  mine.filter(c => !c.soon).forEach(course => {
+  courses.filter(c => !c.soon).forEach(course => {
     const doneCount = course.lessons.filter(l => s.done.includes(l.id)).length;
     html += `<section class="world">
       <div class="isle-head">
@@ -461,7 +546,7 @@ function showHome() {
     </section>`;
   });
 
-  const soon = mine.filter(c => c.soon);
+  const soon = courses.filter(c => c.soon);
   if (soon.length) {
     html += `<h2>Coming soon</h2><div class="fog-grid">`;
     soon.forEach(course => {
@@ -472,12 +557,12 @@ function showHome() {
   }
 
   html += `<h2>Your badges</h2><div class="badges">`;
-  BADGES.filter(b => !b.for || b.for === s.mode).forEach(b => {
+  BADGES.forEach(b => {
     const have = s.badges.includes(b.id);
     html += `<div class="bd ${have ? "" : "off"}"><div class="em">${b.icon}</div>${b.name}</div>`;
   });
   html += `</div>
-    <p class="small"><a href="#welcome">Change mode</a> &nbsp;|&nbsp; <a href="#parents">For parents</a>${accountLink()}</p>`;
+    <p class="small"><a href="#profile">Profile</a> &nbsp;|&nbsp; <a href="#parents">Privacy</a>${typeof accountLink === "function" ? accountLink() : ""}</p>`;
 
   app.innerHTML = html;
 }
@@ -644,11 +729,8 @@ function route() {
   if (canSpeak()) speechSynthesis.cancel();   // stop reading when you change the page
   const id = location.hash.replace("#", "");
 
-  // Choosing a mode
-  if (id === "set-kids" || id === "set-pro") {
-    const s = getSave();
-    s.mode = id === "set-kids" ? "kids" : "pro";
-    putSave(s);
+  // Old links from the removed welcome screen go to the map
+  if (id === "set-kids" || id === "set-pro" || id === "welcome") {
     location.hash = "#home";
     return;
   }
@@ -656,11 +738,10 @@ function route() {
   // Account pages (login, sign up, ...) live in auth.js
   if (showAccountPage(id)) { window.scrollTo(0, 0); return; }
 
-  // Kids mode = bigger buttons and text
-  document.body.classList.toggle("kids", getSave().mode === "kids");
+  document.body.classList.remove("kids");
 
   if (id === "parents") showParents();
-  else if (id === "welcome" || !getSave().mode) showWelcome();
+  else if (id === "profile") showProfile();
   else if (id === "" || id === "home") showHome();
   else showLesson(id);
   window.scrollTo(0, 0);

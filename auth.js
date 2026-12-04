@@ -87,6 +87,63 @@ function accountLink() {
     : ` &nbsp;|&nbsp; <a href="#login">Log in</a> &nbsp;|&nbsp; <a href="#signup">Sign up</a>`;
 }
 
+// ---------- Design helpers for the account pages ----------
+const GOOGLE_LOGO = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+  <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+  <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/>
+  <path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/>
+  <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+</svg>`;
+
+// The frame around every account page: a card with an optional info panel on the left
+function authShell(o) {
+  const side = o.side === false ? "" : `
+    <aside class="auth-side">
+      <div class="auth-brand"><span class="mark"></span>IT Learning</div>
+      <h2>Learn IT, step by step</h2>
+      <p>Short lessons, real practice, no stress. You can start from zero.</p>
+      <ul class="auth-points">
+        <li>Save your progress and continue on any device</li>
+        <li>Free, with no ads and no tracking</li>
+        <li>Delete your account any time</li>
+      </ul>
+    </aside>`;
+  return `
+    ${o.back ? `<a class="back" href="${o.back[0]}">${o.back[1]}</a>` : ""}
+    <div class="auth ${o.side === false ? "single" : ""}">
+      ${side}
+      <section class="auth-main">
+        <h1>${o.title}</h1>
+        ${o.sub ? `<p class="auth-sub">${o.sub}</p>` : ""}
+        ${o.body}
+      </section>
+    </div>`;
+}
+
+// A password box with a Show / Hide button
+function pwField(id, label, auto, extra) {
+  return `<label for="${id}">${label}</label>
+    <div class="pwwrap">
+      <input type="password" id="${id}" autocomplete="${auto}" ${extra || ""} required />
+      <button type="button" class="pwtoggle" data-for="${id}" aria-pressed="false">Show</button>
+    </div>`;
+}
+function wirePwToggles() {
+  document.querySelectorAll(".pwtoggle").forEach(btn => {
+    btn.onclick = () => {
+      const input = document.getElementById(btn.dataset.for);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+    };
+  });
+}
+function googleButton() {
+  return `<button type="button" class="gbtn" id="google">${GOOGLE_LOGO}<span>Continue with Google</span></button>
+    <div class="or"><span>or</span></div>`;
+}
+
 // ---------- Age screen (neutral: it does not say which age is needed) ----------
 function ageState() {
   try { return localStorage.getItem("itl-age") || ""; } catch (e) { return ""; }
@@ -171,17 +228,17 @@ function pageAge() {
   if (ageState() === "ok") { location.hash = "#signup"; return; }
   if (ageState() === "no") { pageNoAccount(); return; }
   const today = new Date().toISOString().slice(0, 10);
-  app.innerHTML = `
-    <a class="back" href="#welcome">← Back</a>
-    <h1>Before we start</h1>
-    <div class="card plain formcard">
-      <p>Please enter your date of birth.</p>
+  app.innerHTML = authShell({
+    back: ["#welcome", "← Back"],
+    title: "One quick question",
+    sub: "Please enter your date of birth. We only use it once to check if you can create an account. We do not save it.",
+    body: `
       <form id="form">
         <label for="dob">Date of birth</label>
         <input type="date" id="dob" max="${today}" required />
-        <button type="submit">Continue</button>
-      </form>
-    </div>`;
+        <button type="submit" class="btn-main">Continue</button>
+      </form>`
+  });
   document.getElementById("form").onsubmit = (e) => {
     e.preventDefault();
     const age = ageFrom(document.getElementById("dob").value);
@@ -191,35 +248,36 @@ function pageAge() {
 }
 
 function pageNoAccount() {
-  app.innerHTML = `
-    <h1>Play as a guest</h1>
-    <div class="say">${bit(80)}<div class="bubble"><p>We cannot create an account for you right now.
-      But you can play everything as a guest. Your progress stays safe on this device!</p></div></div>
-    <a class="btn pink" href="#home">Back to the game</a>`;
+  app.innerHTML = authShell({
+    side: false,
+    title: "You can learn as a guest",
+    sub: "We cannot create an account for you right now. You can still play and learn everything. Your progress stays safe on this device.",
+    body: `<a class="btn-main" href="#home">Continue as a guest</a>`
+  });
 }
 
 function pageSignup() {
   if (ageState() !== "ok") { location.hash = "#age"; return; }
   loadSupabase().catch(() => {});
-  app.innerHTML = `
-    <a class="back" href="#welcome">← Back</a>
-    <h1>Create your account</h1>
-    <div class="card plain formcard">
-      <p>Save your progress and use it on all your devices.</p>
-      <button type="button" class="gbtn" id="google"><b>G</b> Continue with Google</button>
-      <div class="or">or use your email</div>
+  app.innerHTML = authShell({
+    back: ["#welcome", "← Back"],
+    title: "Create your free account",
+    sub: "Save your progress and use it on all your devices.",
+    body: `
+      ${googleButton()}
       <form id="form">
         <label for="email">Email</label>
-        <input type="email" id="email" autocomplete="email" required />
-        <label for="pw">Password (at least 8 characters)</label>
-        <input type="password" id="pw" autocomplete="new-password" minlength="8" required />
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required />
+        ${pwField("pw", "Password", "new-password", 'minlength="8"')}
+        <p class="fieldhint">At least 8 characters.</p>
         <label class="check-row"><input type="checkbox" id="agree" required />
           <span>I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
-        <button type="submit">Create account</button>
+        <button type="submit" class="btn-main">Create account</button>
       </form>
       <p id="msg" class="hintmsg" role="alert"></p>
-      <div class="linkrow"><a href="#login">I already have an account</a></div>
-    </div>`;
+      <p class="switch">Already have an account? <a href="#login">Log in</a></p>`
+  });
+  wirePwToggles();
   document.getElementById("google").onclick = googleLogin;
   document.getElementById("form").onsubmit = async (e) => {
     e.preventDefault();
@@ -241,22 +299,23 @@ function pageSignup() {
 
 function pageLogin() {
   loadSupabase().catch(() => {});
-  app.innerHTML = `
-    <a class="back" href="#welcome">← Back</a>
-    <h1>Log in</h1>
-    <div class="card plain formcard">
-      <button type="button" class="gbtn" id="google"><b>G</b> Continue with Google</button>
-      <div class="or">or use your email</div>
+  app.innerHTML = authShell({
+    back: ["#welcome", "← Back"],
+    title: "Welcome back",
+    sub: "Log in to continue where you stopped.",
+    body: `
+      ${googleButton()}
       <form id="form">
         <label for="email">Email</label>
-        <input type="email" id="email" autocomplete="email" required />
-        <label for="pw">Password</label>
-        <input type="password" id="pw" autocomplete="current-password" required />
-        <button type="submit">Log in</button>
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required />
+        ${pwField("pw", "Password", "current-password")}
+        <p class="fieldhint"><a href="#reset">Forgot your password?</a></p>
+        <button type="submit" class="btn-main">Log in</button>
       </form>
       <p id="msg" class="hintmsg" role="alert"></p>
-      <div class="linkrow"><a href="#reset">Forgot your password?</a><a href="#signup">Create an account</a></div>
-    </div>`;
+      <p class="switch">New here? <a href="#signup">Create an account</a></p>`
+  });
+  wirePwToggles();
   document.getElementById("google").onclick = googleLogin;
   document.getElementById("form").onsubmit = async (e) => {
     e.preventDefault();
@@ -293,18 +352,18 @@ async function googleLogin() {
 
 function pageReset() {
   loadSupabase().catch(() => {});
-  app.innerHTML = `
-    <a class="back" href="#login">← Back</a>
-    <h1>Forgot your password?</h1>
-    <div class="card plain formcard">
-      <p>Enter your email. We send you a link to make a new password.</p>
+  app.innerHTML = authShell({
+    back: ["#login", "← Back to log in"],
+    title: "Reset your password",
+    sub: "Enter your email. We send you a link to make a new password.",
+    body: `
       <form id="form">
         <label for="email">Email</label>
-        <input type="email" id="email" autocomplete="email" required />
-        <button type="submit">Send link</button>
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required />
+        <button type="submit" class="btn-main">Send link</button>
       </form>
-      <p id="msg" class="hintmsg" role="alert"></p>
-    </div>`;
+      <p id="msg" class="hintmsg" role="alert"></p>`
+  });
   document.getElementById("form").onsubmit = async (e) => {
     e.preventDefault();
     say("One moment...", true);
@@ -319,16 +378,18 @@ function pageReset() {
 }
 
 function pageNewPassword() {
-  app.innerHTML = `
-    <h1>Make a new password</h1>
-    <div class="card plain formcard">
+  app.innerHTML = authShell({
+    side: false,
+    title: "Choose a new password",
+    sub: "Use at least 8 characters.",
+    body: `
       <form id="form">
-        <label for="pw">New password (at least 8 characters)</label>
-        <input type="password" id="pw" autocomplete="new-password" minlength="8" required />
-        <button type="submit">Save password</button>
+        ${pwField("pw", "New password", "new-password", 'minlength="8"')}
+        <button type="submit" class="btn-main">Save password</button>
       </form>
-      <p id="msg" class="hintmsg" role="alert"></p>
-    </div>`;
+      <p id="msg" class="hintmsg" role="alert"></p>`
+  });
+  wirePwToggles();
   document.getElementById("form").onsubmit = async (e) => {
     e.preventDefault();
     say("One moment...", true);
@@ -345,14 +406,14 @@ function pageNewPassword() {
 }
 
 function pageLinkError() {
-  app.innerHTML = `
-    <h1>This link does not work anymore</h1>
-    <div class="card plain formcard">
-      <p>Email links only work for a short time, and only once.
-      Please log in, or ask for a new link.</p>
-      <a class="btn" href="#login">Log in</a>
-      <a class="btn pink" href="#reset">New password link</a>
-    </div>`;
+  app.innerHTML = authShell({
+    side: false,
+    title: "This link does not work anymore",
+    sub: "Email links only work for a short time, and only once. Please log in, or ask for a new link.",
+    body: `
+      <a class="btn-main" href="#login">Log in</a>
+      <a class="btn-ghost" href="#reset">Send a new password link</a>`
+  });
 }
 
 async function pageAccount() {
@@ -366,22 +427,23 @@ async function pageAccount() {
     app.innerHTML = `<a class="back" href="#home">← Back</a><p>No connection. Please try again later.</p>`;
     return;
   }
-  app.innerHTML = `
-    <a class="back" href="#home">← Back to the game</a>
-    <h1>My account</h1>
-    <div class="card plain formcard">
-      <p>You are logged in as <b id="who"></b>.</p>
+  app.innerHTML = authShell({
+    side: false,
+    back: ["#home", "← Back to the game"],
+    title: "My account",
+    sub: `You are logged in as <b id="who"></b>.`,
+    body: `
       <p>Your progress is saved to your account.</p>
-      <button id="save">Save progress now</button>
-      <button id="out">Log out</button>
+      <button id="save" class="btn-main">Save progress now</button>
+      <button id="out" class="btn-ghost">Log out</button>
       <p id="msg" class="hintmsg" role="alert"></p>
-    </div>
-    <h2>Delete my account</h2>
-    <div class="card plain formcard">
-      <p>This deletes your account and the progress saved online. It cannot be undone.
-      The progress on this device stays.</p>
-      <button id="del" class="danger">Delete my account</button>
-    </div>`;
+      <div class="danger-zone">
+        <h2>Delete my account</h2>
+        <p>This deletes your account and the progress saved online. It cannot be undone.
+        The progress on this device stays.</p>
+        <button id="del" class="btn-danger">Delete my account</button>
+      </div>`
+  });
   document.getElementById("who").textContent = currentUser.email || "your account";
 
   document.getElementById("save").onclick = async () => {
